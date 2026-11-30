@@ -191,7 +191,33 @@ function editProduct(id) {
 }
 
 // 사진 줄이기: 긴 변 800px → JPEG, 약 100KB 이하 (일부러 작게: 명판·시리얼 번호가 읽히지 않게). 결과 { src, w, h } — w·h 는 원본 크기
-function shrink(file) {
+// 움직이는 사진(애니메이션 WebP·GIF)은 다시 그리면 멈춘 그림이 되므로, 충분히 작으면(약 100KB 이하) 줄이지 않고 그대로 넣는다.
+async function isAnimated(file) {
+  if (file.type === "image/gif") return true;
+  if (file.type !== "image/webp" && !/\.webp$/i.test(file.name)) return false;
+  const b = new Uint8Array(await file.slice(0, 32).arrayBuffer());   // RIFF....WEBPVP8X + 깃발 바이트(0x02 = 애니메이션)
+  return String.fromCharCode(...b.slice(12, 16)) === "VP8X" && (b[20] & 0x02) !== 0;
+}
+function keepAsIs(file) {
+  return new Promise((ok, bad) => {
+    const fr = new FileReader();
+    fr.onerror = bad;
+    fr.onload = () => {
+      const src = String(fr.result);
+      if (src.length > PHOTO_MAX_CHARS) return bad(new Error("too big"));
+      const img = new Image();
+      img.onload = () => ok({ src, w: img.width, h: img.height });
+      img.onerror = bad;
+      img.src = src;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function shrink(file) {
+  if (await isAnimated(file).catch(() => false)) { try { return await keepAsIs(file); } catch (e) { /* 너무 크면 아래에서 멈춘 그림으로 줄임 */ } }
+  return shrinkStill(file);
+}
+function shrinkStill(file) {
   return new Promise((ok, bad) => {
     const img = new Image();
     img.onload = () => {
