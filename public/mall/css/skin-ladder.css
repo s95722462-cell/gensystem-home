@@ -384,3 +384,12 @@ table.quote .chip{padding:1px 5px}
 .skins{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .skins button{font:12px var(--f-mono);border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:3px 10px;cursor:pointer}
 .skins button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+/* 신품·중고 구분 (상세 화면 위쪽 띠, 목록에서 고르기) */
+.condbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);font-size:13.5px;margin-bottom:12px}
+.condbar b{font:700 13px var(--f-mono);color:#fff;background:var(--new);padding:4px 10px}
+.condbar.used b{background:var(--used)}
+.condpick{display:inline-flex;border:1px solid var(--ink);margin-left:auto}
+.condpick button{font:600 12px var(--f-mono);border:0;background:var(--card);color:var(--ink2);padding:5px 12px;cursor:pointer}
+.condpick button+button{border-left:1px solid var(--ink)}
+.condpick button[aria-pressed="true"]{background:var(--ink);color:var(--card)}

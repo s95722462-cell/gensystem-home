@@ -274,3 +274,23 @@ footer a{color:inherit}
 @keyframes photo-in{from{opacity:0}to{opacity:1}}
 .thumb img{animation:photo-in .45s ease both}
 @media (prefers-reduced-motion:reduce){.lamp::before,.thumb img{animation:none!important}.card .thumb img{transition:none!important;transform:none!important}}
+
+/* ---------- 신품·중고 구분 (2026-11-30: 확실히 보이게) ---------- */
+.card .pic{position:relative;display:block;width:100%}
+.cond{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;color:#fff;background:var(--new);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.cond.used{background:var(--used)}
+.condbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:8px;background:var(--accent-soft);color:var(--ink2);font-size:13.5px;margin-bottom:12px}
+.condbar b{font-size:14px;font-weight:800;color:#fff;background:var(--new);padding:4px 10px;border-radius:6px;line-height:1.2}
+.condbar.used{background:#f3eef8}
+.condbar.used b{background:var(--used)}
+.condpick{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
+.condpick button{font:inherit;font-size:13px;font-weight:600;border:0;background:var(--bg);color:var(--ink2);padding:6px 13px;cursor:pointer}
+.condpick button+button{border-left:1px solid var(--line)}
+.condpick button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.listhead{align-items:center}
+@media (max-width:760px){
+  .card .pic{width:92px;flex:none}
+  .card .thumb{width:100%}
+  .cond{left:5px;top:5px;font-size:11px;padding:4px 6px}
+  .listhead p{flex-basis:100%;order:3}
+}

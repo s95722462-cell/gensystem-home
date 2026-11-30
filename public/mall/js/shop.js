@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const SKIN = document.documentElement.dataset.skin === "ladder" ? "ladder" : "plain";
 const CART_KEY = "genshop-cart";
 let P = [], isSample = false;
-let cat = "all", query = "";
+let cat = "all", query = "", cond = "all";   // cond: 전체 / new(신품) / used(중고)
 let cart = store.get(CART_KEY, []);
 if (!Array.isArray(cart)) cart = [];
 
@@ -49,10 +49,15 @@ function renderCats() {
   });
 }
 
+// 신품/중고 글씨는 사진 안에 들어 있다(관리자 화면이 올릴 때 그려 넣음). 사진이 없는 상품만 화면에서 딱지를 얹는다.
+// 사진을 아직 받는 중(photos === undefined)일 때는 얹지 않음 — 얹었다 지우면 깜박임.
+let photosPending = false;
+const noPhoto = p => !(Array.isArray(p.photos) && p.photos[0]) && (p.photos !== undefined || !photosPending);
+const condTag = p => `<span class="cond ${p.condition === "new" ? "new" : "used"}">${p.condition === "new" ? "신품" : "중고"}</span>`;
 // 일반 스킨의 상품 카드: 사진(없으면 분류 그림) · 형명 · 품명 · 신품/중고·재고 · 가격
 const plainCard = p => { const [l, t] = lampOf(p), sold = (+p.stock || 0) <= 0; return `<button class="card${sold ? " sold" : ""}" type="button" data-id="${esc(p.id)}">
-  <span class="thumb">${thumbHtml(p)}</span>
-  <span class="body"><span class="model">${esc(p.model)}</span><span class="name">${esc(p.name)}</span><span class="meta">${condChip(p)}<span class="lamp ${l}">${esc(t)}</span></span>
+  <span class="pic"><span class="thumb">${thumbHtml(p)}</span>${noPhoto(p) ? condTag(p) : ""}</span>
+  <span class="body"><span class="model">${esc(p.model)}</span><span class="name">${esc(p.name)}</span><span class="meta"><span class="lamp ${l}">${esc(t)}</span></span>
   <span class="price">${sold ? "품절" : won(p.price)}<small>${sold ? "입고 문의" : "부가세 별도"}</small></span></span></button>`; };
 
 function renderList() {
@@ -60,17 +65,18 @@ function renderList() {
   // 한글 자판으로 친 형명("ㅡㄱ-ㅓ4")은 영문 글쇠("mr-j4")로 되돌려서도 찾는다 (입력기를 영문으로 강제할 방법이 없어서)
   const q2 = hasHangul(query) ? hanToEng(query).trim().toLowerCase().replace(/\s+/g, "") : "";
   const hay = p => (p.model + " " + p.name).toLowerCase().replace(/\s+/g, "");
-  const inCat = p => cat === "all" || (p.category || "기타") === cat;
+  const inCat = p => (cat === "all" || (p.category || "기타") === cat) && (cond === "all" || (p.condition === "new" ? "new" : "used") === cond);
   let items = P.filter(p => inCat(p) && (!q || hay(p).includes(q))), eng = "";
   if (q2 && !items.length) { const alt = P.filter(p => inCat(p) && hay(p).includes(q2)); if (alt.length) { items = alt; eng = hanToEng(query).trim().toUpperCase(); } }
   const title = eng ? `"${esc(eng)}" 검색 결과 <small class="engnote">한글 자판으로 치신 "${esc(query)}" 을(를) 영문으로 바꿔 찾았습니다</small>` : q ? `"${esc(query)}" 검색 결과` : esc((cats().find(c => c[0] === cat) || [, "전체"])[1]);
-  $("view").innerHTML = `<div class="listhead"><h1>${title}</h1><p>${items.length}개 · 가격은 부가세 별도</p></div>` +
+  $("view").innerHTML = `<div class="listhead"><h1>${title}</h1><div class="condpick" role="group" aria-label="신품·중고 고르기">${[["all", "전체"], ["new", "신품"], ["used", "중고"]].map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${cond === k}">${t}</button>`).join("")}</div><p>${items.length}개 · 가격은 부가세 별도</p></div>` +
     (items.length && SKIN !== "ladder" ? `<div class="grid">${items.map(plainCard).join("")}</div>` : items.length ? `<div class="grid">${items.map(p => { const [l, t] = lampOf(p), sold = (+p.stock || 0) <= 0, hasPhoto = Array.isArray(p.photos) && p.photos[0]; return `<button class="card${sold ? " sold" : l === "low" ? " low" : ""}" type="button" data-id="${esc(p.id)}">
      <span class="addr"><span class="model">${esc(p.model)}</span><small>${esc(p.category || "기타")}</small></span>
      <span class="ct">${hasPhoto ? `<span class="thumb">${thumbHtml(p)}</span>` : ""}<span style="min-width:0"><span class="name">${esc(p.name)}</span><span class="meta">${condChip(p)}<span class="lamp ${l}">${esc(t)}</span></span></span></span>
      <span class="coil"><span class="cv"><span class="price">${sold ? "품절" : won(p.price)}</span></span><small>${sold ? "입고 문의" : "부가세 별도"}</small></span></button>`; }).join("")}</div><div class="ladder-end">END</div>`
       : `<p class="empty">찾는 형명이 없습니다. 견적함에서 <b>재고 문의</b>를 남겨 주시면 찾아 드립니다.</p>`);
   document.querySelectorAll(".card").forEach(c => c.onclick = () => { location.hash = "p-" + c.dataset.id; });
+  document.querySelectorAll(".condpick button").forEach(b => b.onclick = () => { cond = b.dataset.c; renderList(); });
   document.title = "겐시스템 자동화 부품 판매";
 }
 
@@ -97,7 +103,8 @@ function renderDetail(p) {
       <p style="font-size:12px;color:var(--muted);margin:8px 0 0">${/^data:image\/(webp|gif)/.test(photos[0] || "") ? "사진의 움직임은 동작을 보여 주는 예시 그림입니다." : photos.length ? "보유 재고 실물 사진입니다." : isSample ? "사진은 견본 그림입니다. 실제 판매 때는 보유 재고 실물 사진을 올립니다." : "실물 사진은 견적 요청 때 보내 드립니다."}</p>
     </div>
     <div style="min-width:0">
-      <div class="row" style="justify-content:flex-start;gap:10px">${condChip(p)}<span class="lamp ${l}">${esc(t)}</span><span class="lead" style="font-size:13px;color:var(--muted)">출고: ${esc(p.leadTime || "문의")}</span>${p.brand ? `<span class="chip">제조사 ${esc(p.brand)}</span>` : ""}</div>
+      <div class="condbar ${p.condition === "new" ? "new" : "used"}"><b>${p.condition === "new" ? "신품" : "중고"}</b><span>${p.condition === "new" ? "사용하지 않은 새 제품입니다." : "사용했던 제품입니다. 동작 확인 후 판매합니다."}</span></div>
+      <div class="row" style="justify-content:flex-start;gap:10px"><span class="lamp ${l}">${esc(t)}</span><span class="lead" style="font-size:13px;color:var(--muted)">출고: ${esc(p.leadTime || "문의")}</span>${p.brand ? `<span class="chip">제조사 ${esc(p.brand)}</span>` : ""}</div>
       <h1>${esc(p.model)}</h1><p class="sub">${esc(p.name)}</p>
       <div class="tablebox"><table><thead><tr><th class="num">판매가 (부가세 별도)</th><th class="num">부가세 포함</th></tr></thead><tbody>
         <tr><td class="num price" style="font-size:18px">${won(p.price)}</td><td class="num">${won(Math.round(p.price * 1.1))}</td></tr>
@@ -110,7 +117,7 @@ function renderDetail(p) {
         <span id="qtyNote" style="font-size:13px;color:var(--err);flex-basis:100%" hidden></span>
       </div>
       ${(p.specs || []).length ? `<div class="sect"><h2>사양</h2><div class="tablebox"><table><tbody>${p.specs.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
-      ${p.note ? `<div class="sect"><h2>비고</h2><p style="margin:0">${esc(p.note)}</p></div>` : ""}
+      ${p.note ? `<div class="sect"><h2>상품 설명</h2><p style="margin:0;white-space:pre-line">${esc(p.note)}</p></div>` : ""}
       <div class="sect"><h2>제조사 매뉴얼</h2><div class="dl">${links.length
         ? links.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener nofollow">${esc(m.label || "매뉴얼")} ↗</a>`).join("")
         : "<span>제조사 사이트에서 형명으로 찾으실 수 있습니다</span>"}</div></div>
@@ -235,7 +242,7 @@ async function fillPhotos() {
   const showing = () => { const h = decodeURIComponent(location.hash.replace("#", "")); return h.startsWith("p-") ? h.slice(2) : ""; };
   const got = (p, photos) => {
     p.photos = photos;
-    if (!photos.length) return;
+    if (!photos.length) { const pic = !showing() && SKIN !== "ladder" && document.querySelector(`.card[data-id="${CSS.escape(p.id)}"] .pic`); if (pic && !pic.querySelector(".cond")) pic.insertAdjacentHTML("beforeend", condTag(p)); return; }
     if (showing() === p.id) { if (!$("qty") || $("qty").value === "1") renderDetail(p); else if ($("bigThumb")) $("bigThumb").innerHTML = thumbHtml(p); }
     else if (!showing() && SKIN !== "ladder") { const el = document.querySelector(`.card[data-id="${CSS.escape(p.id)}"] .thumb`); if (el) el.innerHTML = thumbHtml(p); }
     else if (!showing()) { clearTimeout(timer); timer = setTimeout(() => { if (!showing()) renderList(); }, 300); }
@@ -265,7 +272,7 @@ save();
 (async () => {
   try {
     const r = await loadProductsFast();
-    P = r.products; isSample = r.sample;
+    P = r.products; isSample = r.sample; photosPending = !!r.photosPending;
     if (isSample) {
       $("notice").hidden = false;
       $("noticeText").innerHTML = "<b>설정 전 견본 데이터</b>입니다. 상품·가격·재고는 모두 예시이며 실제 판매가 아닙니다.";
