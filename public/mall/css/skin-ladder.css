@@ -393,3 +393,6 @@ table.quote .chip{padding:1px 5px}
 .condpick button{font:600 12px var(--f-mono);border:0;background:var(--card);color:var(--ink2);padding:5px 12px;cursor:pointer}
 .condpick button+button{border-left:1px solid var(--ink)}
 .condpick button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.pic{position:relative;display:block}
+.pic.big .cond{position:absolute;left:10px;top:10px;font:700 15px var(--f-mono);color:#fff;background:var(--new);padding:6px 11px;pointer-events:none}
+.pic.big .cond.used{background:var(--used)}

@@ -49,14 +49,12 @@ function renderCats() {
   });
 }
 
-// 신품/중고 글씨는 사진 안에 들어 있다(관리자 화면이 올릴 때 그려 넣음). 사진이 없는 상품만 화면에서 딱지를 얹는다.
-// 사진을 아직 받는 중(photos === undefined)일 때는 얹지 않음 — 얹었다 지우면 깜박임.
-let photosPending = false;
-const noPhoto = p => !(Array.isArray(p.photos) && p.photos[0]) && (p.photos !== undefined || !photosPending);
+// 신품/중고 딱지: 사진 파일에 그려 넣지 않고 화면이 사진 위에 얹는다 → 상품의 신품/중고 값을 바꾸면 바로 따라 바뀜
+// (2026-11-30 사용자: "상태에 따라 자동으로 나오게"). 카톡 미리 보기 그림에는 tools/build_seo.py 가 같은 모양으로 그려 넣음.
 const condTag = p => `<span class="cond ${p.condition === "new" ? "new" : "used"}">${p.condition === "new" ? "신품" : "중고"}</span>`;
 // 일반 스킨의 상품 카드: 사진(없으면 분류 그림) · 형명 · 품명 · 신품/중고·재고 · 가격
 const plainCard = p => { const [l, t] = lampOf(p), sold = (+p.stock || 0) <= 0; return `<button class="card${sold ? " sold" : ""}" type="button" data-id="${esc(p.id)}">
-  <span class="pic"><span class="thumb">${thumbHtml(p)}</span>${noPhoto(p) ? condTag(p) : ""}</span>
+  <span class="pic"><span class="thumb">${thumbHtml(p)}</span>${condTag(p)}</span>
   <span class="body"><span class="model">${esc(p.model)}</span><span class="name">${esc(p.name)}</span><span class="meta"><span class="lamp ${l}">${esc(t)}</span></span>
   <span class="price">${sold ? "품절" : won(p.price)}<small>${sold ? "입고 문의" : "부가세 별도"}</small></span></span></button>`; };
 
@@ -98,7 +96,7 @@ function renderDetail(p) {
   $("view").innerHTML = `<button class="back" type="button" id="back">← 목록으로</button><button class="back" type="button" id="share" style="float:right" title="이 상품 주소를 보냅니다 (카톡에 상품 사진이 나옵니다)">공유</button>
   <article class="detail">
     <div>
-      <div class="thumb" id="bigThumb">${thumbHtml(p)}</div>
+      <div class="pic big"><div class="thumb" id="bigThumb">${thumbHtml(p)}</div>${condTag(p)}</div>
       ${photos.length > 1 ? `<div class="photos">${photos.map((s, i) => `<button type="button" data-i="${i}" aria-label="사진 ${i + 1}"><img src="${esc(s)}" alt=""></button>`).join("")}</div>` : ""}
       <p style="font-size:12px;color:var(--muted);margin:8px 0 0">${/^data:image\/(webp|gif)/.test(photos[0] || "") ? "사진의 움직임은 동작을 보여 주는 예시 그림입니다." : photos.length ? "보유 재고 실물 사진입니다." : isSample ? "사진은 견본 그림입니다. 실제 판매 때는 보유 재고 실물 사진을 올립니다." : "실물 사진은 견적 요청 때 보내 드립니다."}</p>
     </div>
@@ -242,7 +240,7 @@ async function fillPhotos() {
   const showing = () => { const h = decodeURIComponent(location.hash.replace("#", "")); return h.startsWith("p-") ? h.slice(2) : ""; };
   const got = (p, photos) => {
     p.photos = photos;
-    if (!photos.length) { const pic = !showing() && SKIN !== "ladder" && document.querySelector(`.card[data-id="${CSS.escape(p.id)}"] .pic`); if (pic && !pic.querySelector(".cond")) pic.insertAdjacentHTML("beforeend", condTag(p)); return; }
+    if (!photos.length) return;
     if (showing() === p.id) { if (!$("qty") || $("qty").value === "1") renderDetail(p); else if ($("bigThumb")) $("bigThumb").innerHTML = thumbHtml(p); }
     else if (!showing() && SKIN !== "ladder") { const el = document.querySelector(`.card[data-id="${CSS.escape(p.id)}"] .thumb`); if (el) el.innerHTML = thumbHtml(p); }
     else if (!showing()) { clearTimeout(timer); timer = setTimeout(() => { if (!showing()) renderList(); }, 300); }
@@ -272,7 +270,7 @@ save();
 (async () => {
   try {
     const r = await loadProductsFast();
-    P = r.products; isSample = r.sample; photosPending = !!r.photosPending;
+    P = r.products; isSample = r.sample;
     if (isSample) {
       $("notice").hidden = false;
       $("noticeText").innerHTML = "<b>설정 전 견본 데이터</b>입니다. 상품·가격·재고는 모두 예시이며 실제 판매가 아닙니다.";

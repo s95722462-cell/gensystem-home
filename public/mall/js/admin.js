@@ -109,7 +109,6 @@ function renderProducts() {
   <div class="box"><h2>사진 한꺼번에 올리기</h2>
     <p class="muted" style="margin:0 0 6px">파일 이름 = <b>형명_순번.jpg</b> (예: Q64AD.jpg, Q64AD_2.jpg). 순번이 없으면 1번(대표 사진), 상품 하나에 ${MAX_PHOTOS}장. 대소문자·띄어쓰기·하이픈은 달라도 됩니다. 같은 순번이 이미 있으면 바꿉니다. 긴 변 ${PHOTO_MAX_EDGE}픽셀로 줄여 저장합니다.</p>
     <p style="margin:0 0 8px;color:var(--err);font-size:13px"><b>명판·시리얼 번호가 보이는 사진은 올리지 마세요.</b> 고객사 이름표·자산 스티커가 찍힌 사진도 빼 주세요.</p>
-    <label style="display:inline-flex;gap:6px;align-items:center;font-size:13px;margin:0 0 8px"><input type="checkbox" id="stampOn" checked style="width:auto"> 사진 왼쪽 위에 <b>신품/중고</b> 글씨 넣기 (이미 글씨가 든 사진이면 끄기 · 움직이는 사진에는 안 들어감)</label>
     <div id="bulkDrop" style="border:2px dashed var(--line);border-radius:8px;padding:16px;text-align:center">사진이나 폴더를 여기에 끌어다 놓거나 <input type="file" id="bulk" accept="image/*" multiple style="width:auto"></div>
     <div id="bulkOut"></div></div>
   <div class="box"><div class="row"><h2>상품 ${list.length}개 (공개 ${list.filter(x => x[1].visible).length})</h2>
@@ -164,7 +163,7 @@ function editProduct(id) {
   };
   drawPhotos();
   $("f_photo").onchange = async e => {
-    for (const f of [...e.target.files]) { if (photos.length >= MAX_PHOTOS) break; try { photos.push((await shrink(f, $("f_cond").value)).src); } catch (err) { alert("사진을 읽지 못했습니다: " + f.name); } }
+    for (const f of [...e.target.files]) { if (photos.length >= MAX_PHOTOS) break; try { photos.push((await shrink(f)).src); } catch (err) { alert("사진을 읽지 못했습니다: " + f.name); } }
     e.target.value = ""; drawPhotos();
   };
   $("f_cancel").onclick = () => { box.innerHTML = ""; };
@@ -214,24 +213,12 @@ function keepAsIs(file) {
     fr.readAsDataURL(file);
   });
 }
-// cond: "new" | "used" | 없음.  주면 사진 왼쪽 위에 신품/중고 딱지를 그려 넣는다 (2026-11-30 사용자 결정: 사진 안에 글씨가 있어야 식별이 쉬움).
-// 움직이는 사진은 다시 그릴 수 없어서 딱지를 못 넣음 → 딱지가 든 파일을 따로 만들어 올린다.
-async function shrink(file, cond) {
+async function shrink(file) {
   if (await isAnimated(file).catch(() => false)) { try { return await keepAsIs(file); } catch (e) { /* 너무 크면 아래에서 멈춘 그림으로 줄임 */ } }
-  return shrinkStill(file, cond);
+  return shrinkStill(file);
 }
-const stampWanted = () => !$("stampOn") || $("stampOn").checked;
-function drawCondBadge(c, cond) {
-  const g = c.getContext("2d"), u = Math.min(c.width, c.height), t = cond === "new" ? "신품" : "중고";
-  const fs = Math.round(u * 0.085), m = Math.round(u * 0.03), px = Math.round(u * 0.04), py = Math.round(u * 0.028);
-  g.font = `800 ${fs}px "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
-  const w = Math.ceil(g.measureText(t).width) + 2 * px, h = fs + 2 * py;
-  g.fillStyle = cond === "new" ? "#1d3bbf" : "#6b4f8a";
-  g.beginPath(); g.roundRect ? g.roundRect(m, m, w, h, Math.round(u * 0.02)) : g.rect(m, m, w, h); g.fill();
-  g.fillStyle = "#fff"; g.textBaseline = "middle"; g.textAlign = "left";
-  g.fillText(t, m + px, m + h / 2 + fs * 0.04);
-}
-function shrinkStill(file, cond) {
+// 신품/중고 딱지는 사진에 그려 넣지 않는다 — 가게 화면이 상품의 신품/중고 값에 맞춰 사진 위에 얹음 (바꾸면 바로 따라 바뀜)
+function shrinkStill(file) {
   return new Promise((ok, bad) => {
     const img = new Image();
     img.onload = () => {
@@ -240,7 +227,6 @@ function shrinkStill(file, cond) {
         const k = Math.min(1, max / Math.max(w, h));
         const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        if ((cond === "new" || cond === "used") && stampWanted()) drawCondBadge(c, cond);
         out = c.toDataURL("image/jpeg", q);
         if (out.length <= PHOTO_MAX_CHARS) break;
         max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.06);
@@ -274,7 +260,7 @@ async function previewBulk(files) {
   const rows = matchPhotos(files.map(f => f.name), products);
   for (let i = 0; i < rows.length; i++) {
     if (rows[i].status !== "ok") continue;
-    try { const s = await shrink(files[i], products[rows[i].id]?.condition === "new" ? "new" : "used"); rows[i].src = s.src; rows[i].small = Math.max(s.w, s.h) < PHOTO_MIN_EDGE; }
+    try { const s = await shrink(files[i]); rows[i].src = s.src; rows[i].small = Math.max(s.w, s.h) < PHOTO_MIN_EDGE; }
     catch (e) { rows[i].status = "unread"; rows[i].heic = /\.hei[cf]$/i.test(files[i].name); }
   }
   const good = rows.filter(r => r.status === "ok");

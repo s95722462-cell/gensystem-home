@@ -276,8 +276,11 @@ footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){.lamp::before,.thumb img{animation:none!important}.card .thumb img{transition:none!important;transform:none!important}}
 
 /* ---------- 신품·중고 구분 (2026-11-30: 확실히 보이게) ---------- */
-.card .pic{position:relative;display:block;width:100%}
-.cond{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;color:#fff;background:var(--new);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+/* 사진 위에 얹는 신품/중고 딱지 (사진 파일에는 없음 — 상품 값에 맞춰 화면이 그림). 왼쪽 위 모서리 */
+.pic{position:relative;display:block}
+.card .pic{width:100%}
+.cond{position:absolute;left:3%;top:4%;font-size:13px;font-weight:800;line-height:1;padding:6px 9px;border-radius:6px;color:#fff;background:var(--new);box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none}
+.pic.big .cond{font-size:20px;padding:9px 14px;border-radius:9px;left:14px;top:14px}
 .cond.used{background:var(--used)}
 .condbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:8px;background:var(--accent-soft);color:var(--ink2);font-size:13.5px;margin-bottom:12px}
 .condbar b{font-size:14px;font-weight:800;color:#fff;background:var(--new);padding:4px 10px;border-radius:6px;line-height:1.2}
