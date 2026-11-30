@@ -94,7 +94,7 @@ function renderDetail(p) {
     <div>
       <div class="thumb" id="bigThumb">${thumbHtml(p)}</div>
       ${photos.length > 1 ? `<div class="photos">${photos.map((s, i) => `<button type="button" data-i="${i}" aria-label="사진 ${i + 1}"><img src="${esc(s)}" alt=""></button>`).join("")}</div>` : ""}
-      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">${photos.length ? "보유 재고 실물 사진입니다." : isSample ? "사진은 견본 그림입니다. 실제 판매 때는 보유 재고 실물 사진을 올립니다." : "실물 사진은 견적 요청 때 보내 드립니다."}</p>
+      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">${/^data:image\/(webp|gif)/.test(photos[0] || "") ? "사진의 움직임은 동작을 보여 주는 예시 그림입니다." : photos.length ? "보유 재고 실물 사진입니다." : isSample ? "사진은 견본 그림입니다. 실제 판매 때는 보유 재고 실물 사진을 올립니다." : "실물 사진은 견적 요청 때 보내 드립니다."}</p>
     </div>
     <div style="min-width:0">
       <div class="row" style="justify-content:flex-start;gap:10px">${condChip(p)}<span class="lamp ${l}">${esc(t)}</span><span class="lead" style="font-size:13px;color:var(--muted)">출고: ${esc(p.leadTime || "문의")}</span>${p.brand ? `<span class="chip">제조사 ${esc(p.brand)}</span>` : ""}</div>
@@ -237,6 +237,7 @@ async function fillPhotos() {
     p.photos = photos;
     if (!photos.length) return;
     if (showing() === p.id) { if (!$("qty") || $("qty").value === "1") renderDetail(p); else if ($("bigThumb")) $("bigThumb").innerHTML = thumbHtml(p); }
+    else if (!showing() && SKIN !== "ladder") { const el = document.querySelector(`.card[data-id="${CSS.escape(p.id)}"] .thumb`); if (el) el.innerHTML = thumbHtml(p); }
     else if (!showing()) { clearTimeout(timer); timer = setTimeout(() => { if (!showing()) renderList(); }, 300); }
   };
   const first = byId(showing());
