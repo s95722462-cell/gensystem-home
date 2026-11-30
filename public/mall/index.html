@@ -22,7 +22,9 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/shop.css?v=20261124zze">
+<link rel="stylesheet" id="skinCss" href="css/shop.css?v=20261130a">
+<!-- 화면 모양(스킨): 기본 = 일반, 손님이 바닥글에서 '래더 도면'을 고르면 기억해 둠. 주소 끝 ?skin=ladder / ?skin=plain 으로도 바뀜 -->
+<script>try{var k="genshop-skin",q=/[?&]skin=(ladder|plain)/.exec(location.search);if(q)localStorage.setItem(k,JSON.stringify(q[1]));if(JSON.parse(localStorage.getItem(k))==="ladder"){document.getElementById("skinCss").href="css/skin-ladder.css?v=20261130a";document.documentElement.dataset.skin="ladder"}}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem("genshop-theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -63,6 +65,7 @@
   <div>주소 (우 39391) 경상북도 구미시 3공단1로 302-7 (구미공구상가) 8동 217호 · 전화 <a href="tel:054-475-9600">054-475-9600</a> · 메일 <a href="mailto:gen0910@hotmail.com">gen0910@hotmail.com</a></div>
   <div>결제는 견적 확인 후 계좌이체·세금계산서로 진행합니다. 반품·교환은 받은 날부터 7일 안에 전화로 알려 주세요. <a href="privacy.html">개인정보처리방침</a></div>
   <div>제품명·형명은 각 제조사의 상표입니다. 본 사이트는 제조사의 공식 판매점이 아닙니다.</div>
+  <div class="skins" id="skins">화면 모양 <button type="button" data-skin="plain">일반</button><button type="button" data-skin="ladder">래더 도면</button></div>
 </div></footer>
 
 <link rel="modulepreload" href="js/common.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/ladder.js">

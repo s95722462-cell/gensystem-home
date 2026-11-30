@@ -4,6 +4,8 @@ import { initLadder, setLadderInput } from "./ladder.js";
 import { won, esc, tiersOf, unitPrice, lampOf, condChip, thumbHtml, loadProductsFast, loadPhotos, store, hanToEng, hasHangul } from "./common.js";
 
 const $ = id => document.getElementById(id);
+// 화면 모양(스킨): "plain" = 일반 가게 화면(기본), "ladder" = 래더 도면 화면. index.html 머리의 짧은 스크립트가 CSS 를 고르고 여기는 그림만 맞춤
+const SKIN = document.documentElement.dataset.skin === "ladder" ? "ladder" : "plain";
 const CART_KEY = "genshop-cart";
 let P = [], isSample = false;
 let cat = "all", query = "";
@@ -39,13 +41,19 @@ const catIcon = label => IC(ICONS.find(([re]) => re.test(label))[1]);
 
 function renderCats() {
   const box = $("cats");
-  box.innerHTML = "<h2>분야 표시등:</h2>" + cats().map(([k, l, n]) =>
+  box.innerHTML = (SKIN === "ladder" ? "<h2>분야 표시등:</h2>" : "") + cats().map(([k, l, n]) =>
     `<button type="button" data-k="${esc(k)}" aria-pressed="${cat === k}">${catIcon(l)}${esc(l)}<small>${n}</small></button>`).join("");
   box.querySelectorAll("button").forEach(b => b.onclick = () => {
     cat = b.dataset.k; renderCats();
     if (location.hash) location.hash = ""; else renderList();
   });
 }
+
+// 일반 스킨의 상품 카드: 사진(없으면 분류 그림) · 형명 · 품명 · 신품/중고·재고 · 가격
+const plainCard = p => { const [l, t] = lampOf(p), sold = (+p.stock || 0) <= 0; return `<button class="card${sold ? " sold" : ""}" type="button" data-id="${esc(p.id)}">
+  <span class="thumb">${thumbHtml(p)}</span>
+  <span class="body"><span class="model">${esc(p.model)}</span><span class="name">${esc(p.name)}</span><span class="meta">${condChip(p)}<span class="lamp ${l}">${esc(t)}</span></span>
+  <span class="price">${sold ? "품절" : won(p.price)}<small>${sold ? "입고 문의" : "부가세 별도"}</small></span></span></button>`; };
 
 function renderList() {
   const q = query.trim().toLowerCase().replace(/\s+/g, "");
@@ -57,7 +65,7 @@ function renderList() {
   if (q2 && !items.length) { const alt = P.filter(p => inCat(p) && hay(p).includes(q2)); if (alt.length) { items = alt; eng = hanToEng(query).trim().toUpperCase(); } }
   const title = eng ? `"${esc(eng)}" 검색 결과 <small class="engnote">한글 자판으로 치신 "${esc(query)}" 을(를) 영문으로 바꿔 찾았습니다</small>` : q ? `"${esc(query)}" 검색 결과` : esc((cats().find(c => c[0] === cat) || [, "전체"])[1]);
   $("view").innerHTML = `<div class="listhead"><h1>${title}</h1><p>${items.length}개 · 가격은 부가세 별도</p></div>` +
-    (items.length ? `<div class="grid">${items.map(p => { const [l, t] = lampOf(p), sold = (+p.stock || 0) <= 0, hasPhoto = Array.isArray(p.photos) && p.photos[0]; return `<button class="card${sold ? " sold" : l === "low" ? " low" : ""}" type="button" data-id="${esc(p.id)}">
+    (items.length && SKIN !== "ladder" ? `<div class="grid">${items.map(plainCard).join("")}</div>` : items.length ? `<div class="grid">${items.map(p => { const [l, t] = lampOf(p), sold = (+p.stock || 0) <= 0, hasPhoto = Array.isArray(p.photos) && p.photos[0]; return `<button class="card${sold ? " sold" : l === "low" ? " low" : ""}" type="button" data-id="${esc(p.id)}">
      <span class="addr"><span class="model">${esc(p.model)}</span><small>${esc(p.category || "기타")}</small></span>
      <span class="ct">${hasPhoto ? `<span class="thumb">${thumbHtml(p)}</span>` : ""}<span style="min-width:0"><span class="name">${esc(p.name)}</span><span class="meta">${condChip(p)}<span class="lamp ${l}">${esc(t)}</span></span></span></span>
      <span class="coil"><span class="cv"><span class="price">${sold ? "품절" : won(p.price)}</span></span><small>${sold ? "입고 문의" : "부가세 별도"}</small></span></button>`; }).join("")}</div><div class="ladder-end">END</div>`
@@ -248,6 +256,8 @@ function route() {
 $("searchForm").onsubmit = e => e.preventDefault();
 $("q").oninput = e => { query = e.target.value; cat = "all"; renderCats(); if (location.hash) location.hash = ""; else renderList(); };
 $("cartBtn").onclick = () => openCart();
+// 화면 모양 고르기: 고른 것을 기억하고 다시 그림 (주소의 ?skin= 은 지워서 고른 것이 이기게)
+document.querySelectorAll("#skins button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.skin === SKIN)); b.onclick = () => { if (b.dataset.skin === SKIN) return; store.set("genshop-skin", b.dataset.skin); const u = new URL(location.href); u.searchParams.delete("skin"); if (u.href === location.href) location.reload(); else location.replace(u.href); }; });
 addEventListener("hashchange", route);
 save();
 
@@ -263,7 +273,8 @@ save();
     if (KAKAO_CHAT_URL && $("kakaoTop")) { $("kakaoTop").href = KAKAO_CHAT_URL; $("kakaoTop").hidden = false; }   // 머리의 카톡 문의 (어느 화면에서나)
   { const inStock = P.filter(p => (+p.stock || 0) > 0).length; if ($("spec")) $("spec").innerHTML = `상품 <b>${P.length}종</b><br>재고 있음 <b>${inStock}종</b><br>견적 회신 <b>당일</b><br>가격 <b>부가세 별도</b>`; }   // 명판의 사양 칸
     // 래더의 코일 M1520 이 켜지면 견적함 표시등이 녹색 (래더 조건에 "견적함 담김 M100"이 들어 있음)
-    initTheme(); initLadder($("rung"), on => $("cartBtn").classList.toggle("lit", on)); renderCats(); route();
+    if (SKIN === "ladder") { initTheme(); initLadder($("rung"), on => $("cartBtn").classList.toggle("lit", on)); }
+    renderCats(); route();
     if (r.photosPending) fillPhotos();
   } catch (e) {
     console.error(e);
