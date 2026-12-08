@@ -30,7 +30,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" href="style.css?v=2026-10">
+    <link rel="stylesheet" href="style.css?v=2026-12">
     <script>document.documentElement.classList.add('js');</script>
     <!-- 방문 통계: Google Analytics (Firebase 프로젝트 gensystemhomepage 에 연결된 속성) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBEF0L3CSE"></script>
@@ -44,12 +44,12 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "GEN SYSTEM",
-      "alternateName": "겐시스템",
+      "name": "겐시스템",
+      "alternateName": "GEN SYSTEM",
       "url": "https://gensystem.co.kr/",
       "logo": "https://gensystem.co.kr/icon-512.png",
       "image": "https://gensystem.co.kr/OPENG800400.png",
-      "description": "공장 자동화 부품 공급·수출입 대행과 PLC·HMI·서보 제어 프로그램 및 설비 소프트웨어 개발",
+      "description": "미쓰비시 PLC·서보·인버터·HMI 등 공장 자동화 부품 공급과 수출입 대행, 설비 소프트웨어 개발, 현장 파견 엔지니어(FDE) 서비스",
       "email": "gen0910@hotmail.com",
       "telephone": "+82-54-475-9600",
       "address": {
@@ -61,6 +61,18 @@
       },
       "sameAs": ["https://smartstore.naver.com/gensystem"],
       "knowsAbout": ["Factory automation", "Mitsubishi PLC", "Servo tuning", "HMI development", "Import and export of automation parts"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "현장 파견 엔지니어(FDE) 서비스",
+      "serviceType": "제조 현장 진단 및 맞춤 소프트웨어 개발",
+      "provider": { "@type": "Organization", "name": "겐시스템", "url": "https://gensystem.co.kr/" },
+      "areaServed": "KR",
+      "url": "https://gensystem.co.kr/#fde",
+      "description": "공장에 직접 방문해 작업 흐름 속 문제를 찾고, 현장에 맞는 프로그램을 개발·적용합니다."
     }
     </script>
 </head>
@@ -78,6 +90,7 @@
             </a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#business" data-i18n="nav-business">사업 분야</a></li>
+                <li><a href="#fde" data-i18n="nav-fde">현장 파견 엔지니어</a></li>
                 <li><a href="#cases" data-i18n="nav-cases">기술 사례</a></li>
                 <li><a href="#battery" data-i18n="nav-battery">제조 라인 대응</a></li>
                 <li><a href="#parts" data-i18n="nav-parts">부품·스토어</a></li>
@@ -187,6 +200,43 @@
                         <h3 data-i18n="about-title">현장을 아는 무역, 무역을 아는 기술</h3>
                         <p data-i18n="about-p">GEN SYSTEM은 자동화 설비 유지보수 실무와 무역 회사에서 쌓은 글로벌 소싱·수출입 경험을 바탕으로 출발했습니다. 단순 판매가 아니라, 설비에 맞는 부품과 그 부품을 움직이는 프로그램까지 함께 제안합니다.</p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FDE -->
+        <section class="section section-fde" id="fde" aria-labelledby="fde-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow" data-i18n="fde-eyebrow">현장 파견 엔지니어</p>
+                    <h2 id="fde-title" data-i18n="fde-title">현장 파견 엔지니어(FDE) 서비스</h2>
+                    <p class="lead" data-i18n="fde-lead">FDE(Forward Deployed Engineer)는 고객 현장에 직접 들어가 일하는 엔지니어입니다. 겐시스템은 직접 공장에 찾아가 작업자들이 늘 하던 일 속에서 숨은 비효율과 문제를 찾아내고, 그 현장에 꼭 맞는 프로그램을 만들어 드립니다. PLC·서보·현장 설비를 다년간 다뤄 온 엔지니어가 직접 갑니다.</p>
+                </header>
+
+                <div class="fde-grid">
+                    <article class="tile reveal">
+                        <div class="tile-num">01</div>
+                        <h3 data-i18n="fde1-title">현장 진단</h3>
+                        <p class="tile-lead" data-i18n="fde1-p">작업 흐름을 직접 보고 과제를 찾아냅니다.</p>
+                    </article>
+                    <article class="tile reveal">
+                        <div class="tile-num">02</div>
+                        <h3 data-i18n="fde2-title">맞춤 개발</h3>
+                        <p class="tile-lead" data-i18n="fde2-p">설비 데이터 수집, 점검·보고서 자동화, 업무 프로그램을 만듭니다.</p>
+                        <p class="fde-eg" data-i18n="fde2-eg">I/O 점검을 혼자서 할 수 있게, 켜진 신호를 음성으로 읽어 주는 프로그램</p>
+                    </article>
+                    <article class="tile reveal">
+                        <div class="tile-num">03</div>
+                        <h3 data-i18n="fde3-title">현장 적용</h3>
+                        <p class="tile-lead" data-i18n="fde3-p">설치·교육·사후 지원까지 함께합니다.</p>
+                    </article>
+                </div>
+
+                <div class="fde-cta reveal">
+                    <a class="btn btn-primary btn-lg" href="#contact">
+                        <span data-i18n="fde-cta">현장 방문 상담 신청</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
                 </div>
             </div>
         </section>
@@ -451,6 +501,6 @@
         </div>
     </footer>
 
-    <script src="main.js?v=2026-10-17" defer></script>
+    <script src="main.js?v=2026-12-09" defer></script>
 </body>
 </html>

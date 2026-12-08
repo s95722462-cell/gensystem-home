@@ -1,0 +1,17 @@
+# 겐시스템 (GEN SYSTEM)
+
+> 경북 구미의 공장 자동화 전문 회사입니다. 미쓰비시 PLC·서보·인버터·HMI 등 자동화 부품 공급과 수출입 대행, PLC 래더·GOT 화면·서보 튜닝·설비 소프트웨어 개발을 합니다. 현장 파견 엔지니어(FDE) 방식으로 공장에 직접 방문해 문제를 찾고 해결합니다.
+
+## 서비스
+- [현장 파견 엔지니어(FDE)](https://gensystem.co.kr/#fde): 공장 방문 진단, 맞춤 프로그램 개발, 설치·교육·사후 지원
+- [사업 분야](https://gensystem.co.kr/#business): 자동화 부품 무역·조달, 제어 개발(PLC 래더·GOT 화면·서보 설정과 튜닝·통신), 설비 소프트웨어
+- [기술 사례](https://gensystem.co.kr/#cases): 결선도 자동 생성, 휴대폰 설비 모니터·원격 조작, 카메라 비전 감시, Q 시리즈 → iQ-R 이전과 시뮬레이션 검증 등 자체 시험 장비에서 확인한 사례
+- [제조 라인 대응](https://gensystem.co.kr/#battery): 라인 증설에 맞춘 데이터·문서·부품 준비
+- [부품·스토어](https://gensystem.co.kr/#parts): 자주 찾는 자동화 부품
+- [네이버 스마트스토어](https://smartstore.naver.com/gensystem): 자동화 부품 상시 판매
+
+## 문의
+- [문의하기](https://gensystem.co.kr/#contact)
+- 전화: 054-475-9600
+- 이메일: gen0910@hotmail.com
+- 주소: 경상북도 구미시 3공단 1로 302-7 공구상가 8동 217호

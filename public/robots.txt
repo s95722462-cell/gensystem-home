@@ -9,4 +9,3 @@ User-agent: kakaotalk-scrap
 Allow: /
 
 Sitemap: https://gensystem.co.kr/sitemap.xml
-Sitemap: https://www.gensystem.co.kr/sitemap.xml

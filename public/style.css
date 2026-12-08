@@ -246,6 +246,14 @@ ul, ol { list-style: none; }
 .tile-about h3 { font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem); margin-bottom: 12px; }
 .tile-about p { color: var(--muted); font-size: 1.05rem; }
 
+/* ---------- FDE ---------- */
+.section-fde { padding-top: 0; }
+.fde-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+.fde-grid .tile-lead { margin-bottom: 0; }
+.fde-eg { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .93rem; color: var(--ink-2); }
+.fde-cta { margin-top: 28px; }
+@media (max-width: 900px) { .fde-grid { grid-template-columns: 1fr; } }
+
 .check { display: grid; gap: 10px; }
 .check li { position: relative; padding-left: 28px; color: var(--ink-2); }
 .check li::before {
