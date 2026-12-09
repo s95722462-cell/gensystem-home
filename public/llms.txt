@@ -4,6 +4,7 @@
 
 ## 서비스
 - [현장 파견 엔지니어(FDE)](https://gensystem.co.kr/#fde): 공장 방문 진단, 맞춤 프로그램 개발, 설치·교육·사후 지원
+- [FDE 현장 사례](https://gensystem.co.kr/#fde): FDE가 AI로 반복 CAD 도면 작업을 현장 맞춤 자동화한 사례 (IO 점검 프로그램 제작 포함)
 - [사업 분야](https://gensystem.co.kr/#business): 자동화 부품 무역·조달, 제어 개발(PLC 래더·GOT 화면·서보 설정과 튜닝·통신), 설비 소프트웨어
 - [기술 사례](https://gensystem.co.kr/#cases): 결선도 자동 생성, 휴대폰 설비 모니터·원격 조작, 카메라 비전 감시, Q 시리즈 → iQ-R 이전과 시뮬레이션 검증 등 자체 시험 장비에서 확인한 사례
 - [제조 라인 대응](https://gensystem.co.kr/#battery): 라인 증설에 맞춘 데이터·문서·부품 준비

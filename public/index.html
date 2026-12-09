@@ -30,7 +30,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" href="style.css?v=2026-12">
+    <link rel="stylesheet" href="style.css?v=2026-12-09b">
     <script>document.documentElement.classList.add('js');</script>
     <!-- 방문 통계: Google Analytics (Firebase 프로젝트 gensystemhomepage 에 연결된 속성) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBEF0L3CSE"></script>
@@ -72,7 +72,7 @@
       "provider": { "@type": "Organization", "name": "겐시스템", "url": "https://gensystem.co.kr/" },
       "areaServed": "KR",
       "url": "https://gensystem.co.kr/#fde",
-      "description": "공장에 직접 방문해 작업 흐름 속 문제를 찾고, 현장에 맞는 프로그램을 개발·적용합니다."
+      "description": "공장에 직접 방문해 작업 흐름 속 문제를 찾고, 현장에 맞는 프로그램을 개발·적용합니다. AI를 활용한 반복 도면 작업 자동화, IO 점검 프로그램 등 현장 맞춤 사례가 있습니다."
     }
     </script>
 </head>
@@ -210,7 +210,7 @@
                 <header class="section-head reveal">
                     <p class="eyebrow" data-i18n="fde-eyebrow">현장 파견 엔지니어</p>
                     <h2 id="fde-title" data-i18n="fde-title">현장 파견 엔지니어(FDE) 서비스</h2>
-                    <p class="lead" data-i18n="fde-lead">FDE(Forward Deployed Engineer)는 고객 현장에 직접 들어가 일하는 엔지니어입니다. 겐시스템은 직접 공장에 찾아가 작업자들이 늘 하던 일 속에서 숨은 비효율과 문제를 찾아내고, 그 현장에 꼭 맞는 프로그램을 만들어 드립니다. PLC·서보·현장 설비를 다년간 다뤄 온 엔지니어가 직접 갑니다.</p>
+                    <p class="lead" data-i18n="fde-lead">FDE(Forward Deployed Engineer)는 고객 현장에 직접 들어가 일하는 엔지니어입니다. 겐시스템은 직접 공장에 찾아가 작업자들이 늘 하던 일 속에서 숨은 비효율과 문제를 찾아내고, AI로 그 현장에 꼭 맞는 자동화를 만들어 드립니다. PLC·서보·현장 설비를 다년간 다뤄 온 엔지니어가 직접 갑니다.</p>
                 </header>
 
                 <div class="fde-grid">
@@ -230,6 +230,40 @@
                         <h3 data-i18n="fde3-title">현장 적용</h3>
                         <p class="tile-lead" data-i18n="fde3-p">설치·교육·사후 지원까지 함께합니다.</p>
                     </article>
+                </div>
+
+                <div class="fde-cases reveal">
+                    <h3 class="fde-cases-title" data-i18n="fdec-title">현장 사례</h3>
+                    <!--
+                      새 사례 추가 방법
+                      1) 아래 <article class="case fde-case"> … </article> 한 덩어리를 복사해 바로 뒤에 붙인다.
+                      2) 제목·상황·한 일·결과·태그 글만 바꾼다. data-i18n 값은 fdec2-… 처럼 번호를 올리고,
+                         main.js 의 EN 사전에 같은 키로 영어 글을 넣는다 (안 넣으면 영어 화면에도 한국어가 보인다).
+                      3) 고객사 실명과 측정하지 않은 수치는 넣지 않는다.
+                      카드가 3개 이상이면 PC 는 격자, 휴대폰은 옆으로 넘기는 모양으로 저절로 바뀐다.
+                    -->
+                    <div class="fde-case-list">
+                        <article class="case fde-case">
+                            <div class="case-body">
+                                <p class="case-tag" data-i18n="fdec1-tag">사례 1 · 자동화 설비 업체</p>
+                                <h3 data-i18n="fdec1-title">FDE가 AI로 현장 맞춤 자동화를 구현</h3>
+                                <dl class="pbr">
+                                    <div><dt data-i18n="lbl-situation">상황</dt><dd data-i18n="fdec1-s">IO 점검 프로그램을 도입한 고객사는 CAD 도면 작업에 많은 시간을 쓰고 있었습니다. 정해진 규칙에 따라 같은 형태의 도면을 매번 반복해서 그려야 하는 일이었습니다.</dd></div>
+                                    <div><dt data-i18n="lbl-did">한 일</dt><dd>
+                                        <ul class="fde-did">
+                                            <li data-i18n="fdec1-d1">맞춤 IO 점검 프로그램 제작</li>
+                                            <li data-i18n="fdec1-d2">반복 도면 작업을 AI로 자동화할 수 있도록, AI 도구 설치부터 사용법까지 현장에서 직접 맞춰 드렸습니다.</li>
+                                            <li data-i18n="fdec1-d3">처음 실행에서 입력값과 다른 결과가 나오자, 오류를 찾는 방법과 AI에게 원하는 결과를 정확히 지시하는 방법을 함께 잡아 나갔습니다.</li>
+                                            <li data-i18n="fdec1-d4">기대한 결과물이 그대로 나오는 것을 확인한 뒤, 고객이 혼자서도 반복할 수 있도록 작업 절차를 문서로 정리해 전달했습니다.</li>
+                                            <li data-i18n="fdec1-d5">더 깊이 배우고 싶어 하는 고객에게는 전문 교육 과정을 연결해 드렸습니다.</li>
+                                        </ul>
+                                    </dd></div>
+                                    <div><dt data-i18n="lbl-result">결과</dt><dd data-i18n="fdec1-r">고객은 반복 도면 작업을 AI로 직접 자동화할 수 있게 되었고, 같은 방식을 PLC 프로그램 작성에도 적용해 작업 속도를 크게 높일 수 있다는 것을 확인했습니다. 고객 만족도가 매우 높았습니다.</dd></div>
+                                </dl>
+                                <div class="tags"><span>FDE</span><span data-i18n="fdec1-t2">AI 현장 맞춤</span><span data-i18n="fdec1-t3">IO 점검</span><span data-i18n="fdec1-t4">CAD 반복 작업 자동화</span><span>PLC</span></div>
+                            </div>
+                        </article>
+                    </div>
                 </div>
 
                 <div class="fde-cta reveal">
@@ -501,6 +535,6 @@
         </div>
     </footer>
 
-    <script src="main.js?v=2026-12-09" defer></script>
+    <script src="main.js?v=2026-12-09b" defer></script>
 </body>
 </html>

@@ -252,6 +252,23 @@ ul, ol { list-style: none; }
 .fde-grid .tile-lead { margin-bottom: 0; }
 .fde-eg { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .93rem; color: var(--ink-2); }
 .fde-cta { margin-top: 28px; }
+/* 현장 사례: 카드 1개 = 사례 1개. 1개는 한 줄 가득, 2개는 두 칸, 3개부터 PC 격자·휴대폰 옆으로 넘기기 */
+.fde-cases { margin-top: 40px; }
+.fde-cases-title { font-size: 1.45rem; letter-spacing: -.02em; margin-bottom: 16px; }
+.fde-case-list { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.fde-case-list:has(> .fde-case:nth-child(2)) { grid-template-columns: repeat(2, 1fr); }
+.fde-case-list:has(> .fde-case:nth-child(3)) { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.fde-case { display: block; }
+.fde-did { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.fde-did li { list-style: disc; }
+@media (max-width: 900px) {
+    .fde-case-list, .fde-case-list:has(> .fde-case:nth-child(2)) { grid-template-columns: 1fr; }
+    .fde-case-list:has(> .fde-case:nth-child(3)) {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px;
+    }
+    .fde-case-list:has(> .fde-case:nth-child(3)) > .fde-case { flex: 0 0 86%; scroll-snap-align: start; }
+    .fde-case .case-body { padding: 22px; }
+}
 @media (max-width: 900px) { .fde-grid { grid-template-columns: 1fr; } }
 
 .check { display: grid; gap: 10px; }
