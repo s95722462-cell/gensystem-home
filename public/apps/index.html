@@ -18,11 +18,118 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://gensystem.co.kr/apps/og.png?v=1">
     <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
-    <script>location.replace('/#apps');</script>
-    <style>body{font-family:-apple-system,"Malgun Gothic",sans-serif;text-align:center;padding:48px 20px;color:#0b1730}img{max-width:100%;height:auto}a{color:#c2410c;font-weight:700}</style>
+    <link rel="stylesheet" href="/style.css?v=2026-12-28">
+    <style>
+        .apps-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+        .apps-top .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+        .apps-page { padding: 8px 0 72px; }
+        .apps-page h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -.03em; margin: 8px 0 24px; }
+        .apps-foot { margin-top: 40px; text-align: center; color: var(--muted); font-size: .95rem; }
+        .apps-foot a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+    </style>
 </head>
 <body>
-    <img src="og.png?v=1" width="600" height="315" alt="GEN SYSTEM 앱 모음">
-    <p><a href="/#apps">GEN SYSTEM 앱 보러 가기 →</a></p>
+    <div class="container">
+        <header class="apps-top">
+            <a class="logo" href="/" aria-label="GEN SYSTEM">
+                <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
+                    <rect x="10" y="10" width="60" height="60" fill="#ff3b30" />
+                    <rect x="30" y="30" width="60" height="60" fill="#1d3bbf" />
+                </svg>
+                <span>GEN SYSTEM</span>
+            </a>
+            <a class="link-arrow" href="https://play.google.com/store/apps/dev?id=5624051628059925717" target="_blank" rel="noopener">Google Play 에서 보기 →</a>
+        </header>
+        <main class="apps-page">
+            <h1>겐시스템이 만든 앱</h1>
+            <a class="apps-banner" href="https://play.google.com/store/apps/dev?id=5624051628059925717" target="_blank" rel="noopener">
+                <img src="/img/apps/banner.webp" width="1600" height="516" alt="GEN SYSTEM 앱 모음">
+            </a>
+            <ul class="app-grid">
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=com.ds5yr.promisecall" target="_blank" rel="noopener">
+                            <img src="/img/apps/promisecall.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>약속콜</strong>
+                                <span>출발할 시간을 목소리로 알려 주는 약속 알람</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=com.ds5yr.billiard_route" target="_blank" rel="noopener">
+                            <img src="/img/apps/billiard.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>3쿠션 내비</strong>
+                                <span>3쿠션 당구의 공 길을 그려 주는 길잡이</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=com.ds5yr.charyeotpo" target="_blank" rel="noopener">
+                            <img src="/img/apps/charyeotpo.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>차렷포</strong>
+                                <span>과녁을 기억해 맞히는 귀여운 기억력 게임</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=kr.co.gensystem.onair" target="_blank" rel="noopener">
+                            <img src="/img/apps/onair.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>온에어 안내방송</strong>
+                                <span>글을 쓰면 따뜻한 목소리로 읽어 주는 안내방송</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=kr.co.gensystem.knock" target="_blank" rel="noopener">
+                            <img src="/img/apps/knock.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>노크</strong>
+                                <span>전화번호 없이 초대 코드로 만나는 1:1 대화</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=kr.co.gensystem.yogaflow" target="_blank" rel="noopener">
+                            <img src="/img/apps/yogaflow.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>요가 플로우 플레이어</strong>
+                                <span>요가 수업 흐름에 맞춰 음악을 이어 주는 플레이어</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=kr.co.gensystem.gymcount" target="_blank" rel="noopener">
+                            <img src="/img/apps/gymcount.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>운동 카운터</strong>
+                                <span>메트로놈 속도로 횟수를 대신 세어 주는 운동 도우미</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=kr.co.gensystem.manner" target="_blank" rel="noopener">
+                            <img src="/img/apps/manner.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>매너 소리</strong>
+                                <span>화장실에서 쓰는 물소리 한 번 터치</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="app-card">
+                        <a href="https://play.google.com/store/apps/details?id=kr.co.gensystem.retrovu" target="_blank" rel="noopener">
+                            <img src="/img/apps/retrovu.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+                            <span class="app-text">
+                                <strong>레트로 앰프 플레이어</strong>
+                                <span>바늘이 움직이는 VU 미터로 듣는 음악 플레이어</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            <p class="apps-foot">앱을 누르면 Google Play 로 이동합니다 · <a href="/">(주)겐시스템 홈페이지</a></p>
+        </main>
+    </div>
 </body>
 </html>
