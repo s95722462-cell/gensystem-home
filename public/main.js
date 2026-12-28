@@ -113,6 +113,7 @@
         'app-gymcount': 'Rep Counter', 'app-gymcount-d': 'Counts your reps out loud at a steady tempo',
         'app-manner': 'Manner Sound', 'app-manner-d': 'One-tap water sound for restroom privacy',
         'app-retrovu': 'Retro VU Player', 'app-retrovu-d': 'A music player with moving VU meter needles',
+        'app-snorenote': 'Snore Note', 'app-snorenote-d': 'Records only when there is sound while you sleep',
         'contact-eyebrow': 'Contact',
         'contact-title': 'From a single part to a line project — just ask',
         'contact-p': 'Send us the model and quantity, or describe your equipment, and we will get back to you.',
