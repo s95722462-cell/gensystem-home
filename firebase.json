@@ -6,6 +6,13 @@
       "**/.*",
       "node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/doongdoong/privacy.html",
+        "destination": "/duridoong/privacy.html",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "/mall/admin.html",
