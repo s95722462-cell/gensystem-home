@@ -12,6 +12,7 @@ const note = (t) => { $('note').textContent = t || ''; $('note').hidden = !t; };
 
 let list = [];                 // { id, name } — 곡 내용은 보관함에서 필요할 때 꺼낸다
 let curId = null, way = get('way', '2') === '1' ? 1 : 2, mode = clampInt(get('mode', 0), 0, 2), vol = clampNum(get('vol', 1), 0, 1), bal = clampNum(get('bal', 0), -1, 1);
+let awake = get('awake', '0') === '1';
 let levels = null, seeking = false, wantPlay = false;
 function clampNum(v, a, b) { v = Number(v); return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : b; }
 function clampInt(v, a, b) { return Math.round(clampNum(v, a, b)); }
@@ -218,8 +219,22 @@ function draw() {
   $('mode-btn').textContent = ['↻ 연속 듣기', '↻1 1곡 반복', '⇄ 무순서'][mode];
   $('way-btn').textContent = way === 2 ? '이어 듣기' : '막대 쓰기'; $('way-btn').setAttribute('aria-label', '듣는 방식 바꾸기, 지금 ' + $('way-btn').textContent);
   $('way-tip').textContent = way === 2 ? '화면을 꺼도 이어 듣는 방식 · 음량은 옆 버튼으로' : '볼륨·밸런스를 쓰는 방식 · 화면을 끄면 멈출 수 있음';
+  $('awake-btn').textContent = awake ? '화면 켜 두기: 켬' : '화면 켜 두기: 끔'; $('awake-btn').setAttribute('aria-pressed', awake);
   $('bars').hidden = way === 2; drawList();
 }
+
+// ── 화면 켜 두기: 보는 동안 자동으로 잠기지 않게 ──
+let lock = null, locking = false;
+async function keepOn() {
+  const want = awake && !document.hidden;
+  if (!want) { if (lock) { const l = lock; lock = null; l.release().catch(() => {}); } return; }
+  if (lock || locking || !navigator.wakeLock) return; locking = true;
+  try { const l = await navigator.wakeLock.request('screen'); lock = l; l.addEventListener('release', () => { if (lock === l) lock = null; }); } catch (e) { /* 저전력 모드 등 */ }
+  locking = false; if (lock && !(awake)) keepOn();
+}
+document.addEventListener('visibilitychange', keepOn);
+$('awake-btn').onclick = () => { awake = !awake; put('awake', awake ? 1 : 0); keepOn(); draw(); };
+document.addEventListener('pointerup', keepOn);
 
 // ── 바늘과 조명 ──
 let nb = 0, nt = 0, glow = 0;
@@ -258,7 +273,7 @@ async function fromTest() {    // 시험판에서 넣어 둔 곡을 목록으로
   d.close(); if (v) await addSong(new File([v.buf], v.name, { type: v.type }));
   indexedDB.deleteDatabase('retrovu-test'); try { localStorage.removeItem('retrovu-test'); } catch (e) { /* 무시 */ }
 }
-document.body.classList.add('lang-ko'); $('now-playing').textContent = TITLE; eject(false); draw(); frame();
+document.body.classList.add('lang-ko'); $('now-playing').textContent = TITLE; eject(false); draw(); frame(); keepOn();
 tx(['m'], false, (t) => t.objectStore('m').getAll()).then(async (r) => {
   list = r.sort((a, b) => a.id - b.id); await fromTest().catch(() => {}); drawList();
   const l = Number(get('last')); if (idx(l) >= 0) { curId = null; load(l).catch(() => {}); } else if (list[0]) load(list[0].id).catch(() => {});

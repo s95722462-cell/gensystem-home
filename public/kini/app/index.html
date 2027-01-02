@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="키니">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f0e4d2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>키니 : 화면 속 고양이</title>
+</head>
+<body>
+<canvas id="room" role="img" aria-label="키니가 노는 방"></canvas>
+<div id="bubble" hidden></div>
+<header>
+  <div class="line"><h1 id="name">키니</h1><span id="mood"></span><button id="gear">설정</button></div>
+  <div class="bars">
+    <div><span>배부름 <b id="v-food"></b></span><i><u id="b-food"></u></i></div>
+    <div><span>기분 <b id="v-mood"></b></span><i><u id="b-mood"></u></i></div>
+    <div><span>기운 <b id="v-energy"></b></span><i><u id="b-energy"></u></i></div>
+  </div>
+</header>
+<nav id="nav">
+  <p id="fed"></p>
+  <div><button id="feed">밥 주기</button><button id="play">놀아 주기</button><button id="pat">쓰다듬기</button><button id="sleep">재우기</button></div>
+</nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="card">
+    <div class="line"><h2 id="sheet-t">설정</h2><button id="close">닫기</button></div>
+    <label class="text">이름 <input id="s-name" maxlength="10" autocomplete="off" enterkeyhint="done"></label>
+    <h3>소리</h3>
+    <label><input type="checkbox" id="s-sound"> 소리 켜기</label>
+    <label><input type="checkbox" id="s-loud"> 아이폰이 무음이어도 소리 내기</label>
+    <label><input type="checkbox" id="s-quiet"> 혼자 울지 않기 (누를 때만)</label>
+    <h3>화면</h3>
+    <label><input type="checkbox" id="s-awake"> 보는 동안 화면 켜 두기 (자동 잠김 막기)</label>
+    <h3>방 꾸미기</h3>
+    <label><input type="checkbox" id="s-tower"> 캣타워</label>
+    <label><input type="checkbox" id="s-bed"> 방석</label>
+    <label><input type="checkbox" id="s-bowl"> 밥그릇</label>
+    <label><input type="checkbox" id="s-post"> 스크래처</label>
+    <label><input type="checkbox" id="s-box"> 상자</label>
+    <h3>밥 준 기록</h3>
+    <ol id="log"></ol>
+    <p class="tip">키니를 누르면 울고, 끌면 옮겨집니다. 방의 빈 곳을 옆으로 밀면 방을 둘러봅니다. 기록은 이 기기에만 저장됩니다.</p>
+  </div>
+</div>
+<script src="clips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
