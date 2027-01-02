@@ -114,6 +114,8 @@
         'app-manner': 'Manner Sound', 'app-manner-d': 'One-tap water sound for restroom privacy',
         'app-retrovu': 'Retro VU Player', 'app-retrovu-d': 'A music player with moving VU meter needles',
         'app-snorenote': 'Snore Note', 'app-snorenote-d': 'Records only when there is sound while you sleep',
+        'app-kini': 'Kini: Cat on Your Screen', 'app-kini-d': 'A cat that strolls across your phone screen — pet it and feed it',
+        'app-duridoong': 'Cheerleader Duridoong', 'app-duridoong-d': 'Tap and three cheerleaders dance — add your own photos and videos',
         'contact-eyebrow': 'Contact',
         'contact-title': 'From a single part to a line project — just ask',
         'contact-p': 'Send us the model and quantity, or describe your equipment, and we will get back to you.',
