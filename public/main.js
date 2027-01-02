@@ -104,6 +104,7 @@
         'shop-banner': 'Visit the GEN SYSTEM Naver Smart Store →',
         'nav-apps': 'Apps', 'apps-eyebrow': 'Mobile apps', 'apps-title': 'We also make apps for everyday life',
         'apps-banner-alt': 'GEN SYSTEM apps', 'apps-list-title': 'Available on Google Play', 'apps-more': 'See all apps →',
+        'apps-mail': 'App support',
         'app-promisecall': 'Promise Call', 'app-promisecall-d': 'A voice alarm that tells you when to leave',
         'app-billiard': '3-Cushion Navi', 'app-billiard-d': 'Shows the ball path for three-cushion billiards',
         'app-charyeotpo': 'Charyeotpo', 'app-charyeotpo-d': 'A cute memory game — remember the target and hit it',
