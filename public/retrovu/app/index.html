@@ -2,49 +2,34 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="레트로 앰프">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#17130e">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<title>레트로 앰프 시험</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-body{margin:0 auto;max-width:560px;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));background:#17130e;color:#f3e7cf;font:17px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-h1{font-size:23px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 8px}p{margin:0 0 8px;color:#c4b492}
-button{font:inherit;font-weight:700;color:#f3e7cf;background:#332a1e;border:2px solid transparent;border-radius:12px;min-height:52px;padding:8px 12px}
-button:disabled{opacity:.4}
-.wide{width:100%}.on{border-color:#e3b25a;background:#4a3818}
-#modes{display:grid;gap:8px}#modes button{text-align:left}#modes small{display:block;font-weight:400;color:#c4b492;font-size:15px}
-.meters-row{display:flex;gap:8px;margin:12px 0}.vu-window{flex:1;min-width:0}.vu-window svg{display:block;width:100%;height:auto;border-radius:6px}
-.meter-glow{opacity:.12}
-#title{text-align:center;color:#e3b25a;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#time{text-align:center;font-variant-numeric:tabular-nums;color:#c4b492}
-#play{width:100%;min-height:64px;font-size:22px;background:#e3b25a;color:#1c150a}
-#log{margin-top:10px;padding:10px 14px;border:1px solid #5b4a30;border-radius:12px;white-space:pre-line;font-size:16px}
-table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}th{font-size:15px;font-weight:600;color:#c4b492;padding:0;text-align:left}thead th{text-align:center}th:first-child{width:46%}td{padding:0}td button{width:100%}.y{background:#235b3c}.n{background:#7a2f33}
-#info{font-size:14px;color:#c4b492;white-space:pre-line}
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
+<title>레트로 앰프 플레이어</title>
 </head>
 <body>
-<h1>레트로 앰프 시험</h1>
-<p>곡 하나를 넣고, 화면을 꺼도 음악이 이어지는지 봅니다. 곡은 이 아이폰 안에만 저장됩니다.</p>
+    <canvas id="background-canvas"></canvas>
+    <div class="player-body">
 
-<h2>1. 곡 넣기</h2>
-<button class="wide" id="pick">＋ 음악 파일 고르기</button>
-<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac" hidden>
+        <div class="brand-row">
+            <div class="led led-power" id="power-led"></div>
+            <div class="brand-text"><span class="brand-name">Retro VU</span><span class="brand-sub">RETRO POWER PLAYER</span></div>
+            <div class="led led-protect" id="protect-led"></div>
+        </div>
 
-<h2>2. 방식 고르기</h2>
-<div id="modes">
-<button data-m="1">방식 1<small>지금 앱과 같은 방식 (소리를 들으며 바늘 계산)</small></button>
-<button data-m="2">방식 2<small>바늘을 미리 계산해 두는 방식</small></button>
-</div>
+        <div id="now-playing">RETRO VU PLAYER</div>
 
-<div class="meters-row">
+        <div class="meters-row">
             <div class="vu-window" id="meter-bass-window">
                 <svg viewBox="60 75 260 150" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -116,17 +101,55 @@ table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
             </div>
         </div>
 
-        
-<div id="title">곡을 넣어 주세요</div>
-<div id="time">0:00</div>
-<button id="play" disabled>재생</button>
-<div id="log">재생한 뒤 화면을 끄고 30초쯤 들어 보세요. 다시 켜면 결과가 여기에 나옵니다.</div>
+        <div class="seek-row">
+            <span id="t-cur">0:00</span>
+            <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+            <span id="t-dur">0:00</span>
+        </div>
 
-<h2>3. 결과 적기</h2>
-<p>칸을 누르면 ○, ✕ 로 바뀝니다. 다 적고 이 화면을 캡처해 보내 주세요.</p>
-<table><thead><tr><th></th><th>방식 1</th><th>방식 2</th></tr></thead><tbody id="grid"></tbody></table>
-<div id="info"></div>
-<audio id="a1" playsinline preload="auto" loop></audio><audio id="a2" playsinline preload="auto" loop></audio>
-<script src="test.js"></script>
+        <div class="controls-row">
+            <button id="prev-btn" class="round-btn small">이전</button>
+            <button id="play-pause-btn" class="round-btn">재생</button>
+            <button id="next-btn" class="round-btn small">다음</button>
+        </div>
+
+        <button id="way-btn" class="mode-btn"></button>
+        <p class="knob-tip" id="way-tip"></p>
+        <div id="bars">
+        <div class="bar-row">
+            <span class="bar-label" id="lbl-volume">볼륨</span>
+            <input id="volume-bar" class="bar" type="range" min="0" max="100" value="100" aria-label="볼륨">
+            <span class="bar-value" id="volume-value">100%</span>
+        </div>
+        <div class="bar-row">
+            <span class="bar-label" id="lbl-balance">밸런스</span>
+            <input id="balance-bar" class="bar center" type="range" min="0" max="100" value="50" aria-label="밸런스">
+            <span class="bar-value" id="balance-value">C</span>
+        </div>
+
+        <p class="knob-tip" id="knob-tip">밸런스 값(C)을 누르면 가운데로 돌아갑니다</p>
+        </div>
+
+        <div class="playlist-container">
+            <div class="playlist-head">
+                <h3 id="lbl-list">재생 목록</h3>
+                <button id="add-files-btn" class="add-btn">+ 추가</button>
+            </div>
+            <div class="playlist-tools">
+                <button id="mode-btn" class="mode-btn"></button>
+                <button id="eject-btn" class="mode-btn eject">&#9167; 빼기</button>
+            </div>
+            <p class="playlist-tip" id="empty-tip">+ 추가 를 눌러 아이폰의 음악 파일을 넣으세요.<br>곡은 이 기기 안에만 저장되고 어디로도 보내지 않습니다.</p>
+            <p class="playlist-tip" id="note" role="status" hidden></p>
+            <ul id="playlist"></ul>
+        </div>
+
+        <audio id="a1" playsinline preload="auto"></audio><audio id="a2" playsinline preload="auto"></audio>
+        <input id="file-input" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac" multiple style="display:none;" />
+
+        <div class="credit-footer" id="credit">구미 코딩 AI 모임 참석자 made by 알프</div>
+    </div>
+    <script src="levels.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
